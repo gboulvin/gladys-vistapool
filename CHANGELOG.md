@@ -10,6 +10,8 @@ the notes of the version's GitHub Release.
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-10
+
 ### Added
 
 - Vistapool cloud integration: one device per pool (water temperature, pH, ORP, filtration, relays 1-4, electrolysis boost), polled at a configurable interval, switches controlled through the cloud.
@@ -24,4 +26,5 @@ the notes of the version's GitHub Release.
 
 - The template's demo devices, weather driver, scene trigger, action and widget.
 
-[Unreleased]: https://github.com/gboulvin/gladys-vistapool/commits/main
+[Unreleased]: https://github.com/gboulvin/gladys-vistapool/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/gboulvin/gladys-vistapool/releases/tag/v1.1.0
