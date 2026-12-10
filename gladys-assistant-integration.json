@@ -3,79 +3,127 @@
   "type": "device",
   "name": "Vistapool",
   "description": {
-    "en": "Vistapool pool controllers via the cloud: pool monitoring and control",
-    "fr": "Intégration Vistapool pour Gladys Assistant.",
-    "de": "Vistapool-Integration für Gladys Assistant.",
-    "es": "Integración de Vistapool para Gladys Assistant."
+    "en": "Monitor and control your Vistapool pool: water, pH, ORP, filtration, relays",
+    "fr": "Surveillez et pilotez votre piscine Vistapool : eau, pH, redox, filtration, relais",
+    "de": "Vistapool-Pool überwachen und steuern: Wasser, pH, Redox, Filtration, Relais",
+    "es": "Supervise y controle su piscina Vistapool: agua, pH, redox, filtración, relés"
   },
   "version": "1.0.0",
   "docker_image": "ghcr.io/gboulvin/gladys-vistapool:1.0.0",
   "gladys_version": ">=5.1.0",
   "cover_image": "https://raw.githubusercontent.com/gboulvin/gladys-vistapool/main/cover.png",
   "categories": ["appliances"],
-  "transports": ["local", "cloud"],
+  "transports": ["cloud"],
   "config_schema": [
     {
       "key": "intro",
       "type": "section",
-      "label": { "en": "Getting started", "fr": "Pour commencer" },
+      "label": {
+        "en": "Vistapool account",
+        "fr": "Compte Vistapool",
+        "de": "Vistapool-Konto",
+        "es": "Cuenta Vistapool"
+      },
       "description": {
-        "en": "The demo weather station reads real data from the free Open-Meteo API: pick the coordinates to observe. No account, no API key.",
-        "fr": "La station météo de démonstration lit de vraies données via l'API gratuite Open-Meteo : choisissez les coordonnées à observer. Pas de compte, pas de clé d'API."
+        "en": "Use the email and password of your Vistapool app account. All pools of the account are added.",
+        "fr": "Utilisez l'e-mail et le mot de passe de votre compte de l'application Vistapool. Toutes les piscines du compte sont ajoutées.",
+        "de": "Verwenden Sie E-Mail und Passwort Ihres Vistapool-App-Kontos. Alle Pools des Kontos werden hinzugefügt.",
+        "es": "Use el correo y la contraseña de su cuenta de la aplicación Vistapool. Se añaden todas las piscinas de la cuenta."
       },
       "links": [
         {
-          "url": "https://open-meteo.com/en/docs",
-          "label": { "en": "Open-Meteo documentation", "fr": "Documentation Open-Meteo" }
+          "url": "https://www.home-assistant.io/integrations/vistapool/",
+          "label": {
+            "en": "Home Assistant integration",
+            "fr": "Intégration Home Assistant",
+            "de": "Home-Assistant-Integration",
+            "es": "Integración de Home Assistant"
+          }
         }
       ]
     },
     {
-      "key": "latitude",
-      "type": "number",
-      "label": { "en": "Latitude", "fr": "Latitude" },
-      "description": {
-        "en": "Latitude used for the demo weather sensor.",
-        "fr": "Latitude utilisée par le capteur météo de démonstration."
+      "key": "email",
+      "type": "string",
+      "label": {
+        "en": "Email",
+        "fr": "E-mail",
+        "de": "E-Mail",
+        "es": "Correo electrónico"
       },
-      "placeholder": { "en": "e.g. 48.8566", "fr": "ex. 48.8566" },
-      "required": true,
-      "default": 48.8566,
-      "min": -90,
-      "max": 90
+      "placeholder": {
+        "en": "name@example.com",
+        "fr": "nom@exemple.fr",
+        "de": "name@beispiel.de",
+        "es": "nombre@ejemplo.es"
+      },
+      "required": true
     },
     {
-      "key": "longitude",
-      "type": "number",
-      "label": { "en": "Longitude", "fr": "Longitude" },
-      "description": {
-        "en": "Longitude used for the demo weather sensor.",
-        "fr": "Longitude utilisée par le capteur météo de démonstration."
+      "key": "password",
+      "type": "secret",
+      "label": {
+        "en": "Password",
+        "fr": "Mot de passe",
+        "de": "Passwort",
+        "es": "Contraseña"
       },
-      "placeholder": { "en": "e.g. 2.3522", "fr": "ex. 2.3522" },
-      "required": true,
-      "default": 2.3522,
-      "min": -180,
-      "max": 180
+      "required": true
     },
     {
-      "key": "unit",
-      "type": "select",
-      "label": { "en": "Temperature unit", "fr": "Unité de température" },
+      "key": "ph_min",
+      "type": "number",
+      "label": {
+        "en": "Minimum pH",
+        "fr": "pH minimum",
+        "de": "Minimaler pH",
+        "es": "pH mínimo"
+      },
+      "description": {
+        "en": "Below this pH, the “pH out of range” trigger fires.",
+        "fr": "Sous ce pH, le déclencheur « pH hors plage » est émis.",
+        "de": "Unterhalb dieses pH löst der Auslöser „pH außerhalb des Bereichs“ aus.",
+        "es": "Por debajo de este pH se emite el disparador «pH fuera de rango»."
+      },
       "required": false,
-      "default": "celsius",
-      "options": [
-        { "value": "celsius", "label": { "en": "Celsius", "fr": "Celsius" } },
-        { "value": "fahrenheit", "label": { "en": "Fahrenheit", "fr": "Fahrenheit" } }
-      ]
+      "default": 7.0,
+      "min": 0,
+      "max": 14
+    },
+    {
+      "key": "ph_max",
+      "type": "number",
+      "label": {
+        "en": "Maximum pH",
+        "fr": "pH maximum",
+        "de": "Maximaler pH",
+        "es": "pH máximo"
+      },
+      "description": {
+        "en": "Above this pH, the “pH out of range” trigger fires.",
+        "fr": "Au-dessus de ce pH, le déclencheur « pH hors plage » est émis.",
+        "de": "Oberhalb dieses pH löst der Auslöser „pH außerhalb des Bereichs“ aus.",
+        "es": "Por encima de este pH se emite el disparador «pH fuera de rango»."
+      },
+      "required": false,
+      "default": 7.8,
+      "min": 0,
+      "max": 14
     },
     {
       "key": "poll_frequency",
       "type": "number",
-      "label": { "en": "Refresh interval (s)", "fr": "Intervalle de rafraîchissement (s)" },
+      "label": {
+        "en": "Refresh interval (s)",
+        "fr": "Intervalle de rafraîchissement (s)",
+        "de": "Aktualisierungsintervall (s)",
+        "es": "Intervalo de actualización (s)"
+      },
       "description": {
-        "en": "How often sensors are polled, in seconds (one minute minimum).",
-        "fr": "Fréquence d'interrogation des capteurs, en secondes (une minute minimum)."
+        "en": "How often the cloud is read, in seconds (one minute minimum).",
+        "fr": "Fréquence de lecture du cloud, en secondes (une minute minimum).",
+        "de": "Wie oft die Cloud gelesen wird, in Sekunden (mindestens eine Minute).",
+        "es": "Frecuencia de lectura de la nube, en segundos (mínimo un minuto)."
       },
       "required": false,
       "default": 300,
@@ -83,97 +131,243 @@
       "max": 3600
     }
   ],
-  "actions": [
-    {
-      "key": "test_weather",
-      "label": { "en": "Test the weather provider", "fr": "Tester le fournisseur météo" },
-      "timeout_seconds": 30
-    },
-    {
-      "key": "identify",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ]
-    }
-  ],
   "scene_triggers": [
     {
-      "key": "motion_detected",
-      "label": { "en": "Motion detected", "fr": "Mouvement détecté" },
+      "key": "ph_out_of_range",
+      "label": {
+        "en": "pH out of range",
+        "fr": "pH hors plage",
+        "de": "pH außerhalb des Bereichs",
+        "es": "pH fuera de rango"
+      },
       "description": {
-        "en": "A demo motion sensor saw a person or an animal move.",
-        "fr": "Un détecteur de démonstration a vu bouger une personne ou un animal."
+        "en": "The pH of a pool went below the minimum or above the maximum set in the configuration.",
+        "fr": "Le pH d'une piscine est passé sous le minimum ou au-dessus du maximum réglés dans la configuration.",
+        "de": "Der pH-Wert eines Pools ist unter das Minimum oder über das Maximum aus der Konfiguration gegangen.",
+        "es": "El pH de una piscina ha bajado del mínimo o superado el máximo fijados en la configuración."
       },
       "fields": [
         {
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Sensor", "fr": "Détecteur" }
+          "label": {
+            "en": "Pool",
+            "fr": "Piscine",
+            "de": "Pool",
+            "es": "Piscina"
+          }
         },
         {
-          "key": "target",
+          "key": "direction",
           "type": "multi_select",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" },
+          "label": {
+            "en": "Direction",
+            "fr": "Sens",
+            "de": "Richtung",
+            "es": "Sentido"
+          },
           "options": [
-            { "value": "person", "label": { "en": "Person", "fr": "Personne" } },
-            { "value": "animal", "label": { "en": "Animal", "fr": "Animal" } }
+            {
+              "value": "low",
+              "label": {
+                "en": "Too low",
+                "fr": "Trop bas",
+                "de": "Zu niedrig",
+                "es": "Demasiado bajo"
+              }
+            },
+            {
+              "value": "high",
+              "label": {
+                "en": "Too high",
+                "fr": "Trop haut",
+                "de": "Zu hoch",
+                "es": "Demasiado alto"
+              }
+            }
           ]
         }
       ],
       "variables": [
         {
-          "key": "target",
+          "key": "ph",
+          "type": "number",
+          "label": {
+            "en": "pH",
+            "fr": "pH",
+            "de": "pH",
+            "es": "pH"
+          }
+        },
+        {
+          "key": "direction",
           "type": "string",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" }
+          "label": {
+            "en": "Direction (low or high)",
+            "fr": "Sens (low ou high)",
+            "de": "Richtung (low oder high)",
+            "es": "Sentido (low o high)"
+          }
         }
       ]
     }
   ],
   "scene_actions": [
     {
-      "key": "identify_device",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "description": {
-        "en": "Make a device signal itself (the demo light blinks).",
-        "fr": "Fait se signaler un appareil (la lampe de démonstration clignote)."
+      "key": "set_filtration",
+      "label": {
+        "en": "Switch the filtration",
+        "fr": "Piloter la filtration",
+        "de": "Filtration schalten",
+        "es": "Controlar la filtración"
       },
-      "timeout_seconds": 15,
+      "description": {
+        "en": "Turn the filtration pump of a pool on or off.",
+        "fr": "Active ou arrête la pompe de filtration d'une piscine.",
+        "de": "Schaltet die Filterpumpe eines Pools ein oder aus.",
+        "es": "Activa o detiene la bomba de filtración de una piscina."
+      },
+      "timeout_seconds": 30,
       "fields": [
         {
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
+          "label": {
+            "en": "Pool",
+            "fr": "Piscine",
+            "de": "Pool",
+            "es": "Piscina"
+          },
+          "required": true
+        },
+        {
+          "key": "state",
+          "type": "select",
+          "label": {
+            "en": "State",
+            "fr": "État",
+            "de": "Zustand",
+            "es": "Estado"
+          },
+          "required": true,
+          "default": "on",
+          "options": [
+            {
+              "value": "on",
+              "label": {
+                "en": "On",
+                "fr": "Marche",
+                "de": "Ein",
+                "es": "Encendido"
+              }
+            },
+            {
+              "value": "off",
+              "label": {
+                "en": "Off",
+                "fr": "Arrêt",
+                "de": "Aus",
+                "es": "Apagado"
+              }
+            }
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "key": "filtration",
+          "type": "boolean",
+          "label": {
+            "en": "Filtration on",
+            "fr": "Filtration en marche",
+            "de": "Filtration an",
+            "es": "Filtración activa"
+          }
+        }
+      ]
+    },
+    {
+      "key": "refresh_pool",
+      "label": {
+        "en": "Refresh a pool",
+        "fr": "Rafraîchir une piscine",
+        "de": "Pool aktualisieren",
+        "es": "Actualizar una piscina"
+      },
+      "description": {
+        "en": "Read the pool now and return its measurements.",
+        "fr": "Lit la piscine maintenant et renvoie ses mesures.",
+        "de": "Liest den Pool jetzt und gibt die Messwerte zurück.",
+        "es": "Lee la piscina ahora y devuelve sus mediciones."
+      },
+      "timeout_seconds": 30,
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Pool",
+            "fr": "Piscine",
+            "de": "Pool",
+            "es": "Piscina"
+          },
           "required": true
         }
       ],
       "outputs": [
         {
-          "key": "signalled",
-          "type": "boolean",
-          "label": { "en": "Device signalled", "fr": "Appareil signalé" }
+          "key": "temperature",
+          "type": "number",
+          "label": {
+            "en": "Water temperature",
+            "fr": "Température de l'eau",
+            "de": "Wassertemperatur",
+            "es": "Temperatura del agua"
+          }
+        },
+        {
+          "key": "ph",
+          "type": "number",
+          "label": {
+            "en": "pH",
+            "fr": "pH",
+            "de": "pH",
+            "es": "pH"
+          }
+        },
+        {
+          "key": "orp",
+          "type": "number",
+          "label": {
+            "en": "ORP (mV)",
+            "fr": "Redox (mV)",
+            "de": "Redox (mV)",
+            "es": "Redox (mV)"
+          }
         }
       ]
     }
   ],
   "widgets": [
     {
-      "key": "demo_status",
-      "label": { "en": "Demo status", "fr": "État de la démo" },
-      "description": {
-        "en": "Live temperature and plug power, plug connection and observed location.",
-        "fr": "Température et puissance en direct, connexion de la prise, position observée."
+      "key": "pool_status",
+      "label": {
+        "en": "Pool status",
+        "fr": "État de la piscine",
+        "de": "Poolstatus",
+        "es": "Estado de la piscina"
       },
-      "icon": "activity",
-      "action_timeout_seconds": 15
+      "description": {
+        "en": "Water temperature, pH and ORP of your pools, and a filtration button.",
+        "fr": "Température de l'eau, pH et redox de vos piscines, avec un bouton de filtration.",
+        "de": "Wassertemperatur, pH und Redox Ihrer Pools mit Filtrationsschalter.",
+        "es": "Temperatura del agua, pH y redox de sus piscinas, con un botón de filtración."
+      },
+      "icon": "droplet",
+      "action_timeout_seconds": 30
     }
   ]
 }
