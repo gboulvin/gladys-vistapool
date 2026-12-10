@@ -1,12 +1,12 @@
 # Vistapool
 
-Vistapool pool controllers via the cloud: pool monitoring and control
+Vistapool pool controllers via the cloud
 
 _Intégration Vistapool pour Gladys Assistant._
 
 An external integration for [Gladys Assistant](https://gladysassistant.com), built with the official SDK [`@gladysassistant/integration-sdk`](https://github.com/GladysAssistant/integration-sdk-js) (`^0.16.1`), from the [official JavaScript template](https://github.com/GladysAssistant/integration-template-js).
 
-> Status: in development. Follow the progress in the [issues](https://github.com/gboulvin/gladys-vistapool/issues).
+Reads and controls your Vistapool pools (temperature, pH, ORP, filtration, relays) through the Vistapool cloud, like the Home Assistant integration. Cloud only, worldwide.
 
 ## Install
 

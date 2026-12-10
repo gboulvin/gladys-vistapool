@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 534" width="800" height="534">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0b6fa8"/>
+      <stop offset="1" stop-color="#14b8d4"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="534" fill="url(#bg)"/>
+  <!-- pool ladder -->
+  <g fill="none" stroke="#ffffff" stroke-width="14" stroke-linecap="round">
+    <path d="M300 120 V230 M380 120 V230"/>
+    <path d="M300 150 H380 M300 190 H380"/>
+    <path d="M300 120 C300 80 380 80 380 120" />
+  </g>
+  <!-- water waves -->
+  <g fill="none" stroke="#ffffff" stroke-opacity="0.85" stroke-width="12" stroke-linecap="round">
+    <path d="M140 250 q40 -36 80 0 t80 0 t80 0 t80 0 t80 0 t80 0"/>
+    <path d="M140 300 q40 -36 80 0 t80 0 t80 0 t80 0 t80 0 t80 0" stroke-opacity="0.6"/>
+  </g>
+  <!-- droplet -->
+  <path d="M520 110 C560 165 580 190 580 215 a60 60 0 0 1 -120 0 C460 190 480 165 520 110 Z" fill="#ffffff" fill-opacity="0.95"/>
+  <text x="400" y="440" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-weight="700" font-size="96" fill="#ffffff">Vistapool</text>
+  <text x="400" y="490" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="28" fill="#ffffff" fill-opacity="0.9">Gladys Assistant</text>
+</svg>

@@ -1,6 +1,6 @@
 # Vistapool
 
-Vistapool-Integration für Gladys Assistant.
+Überwachen und steuern Sie Ihre Vistapool-Poolsteuerungen (Sugar Valley / Hayward) über die Vistapool-Cloud aus Gladys.
 
 ## Installation
 
@@ -10,12 +10,20 @@ Vistapool-Integration für Gladys Assistant.
 
 ## Konfiguration
 
-Öffnen Sie den Reiter **Konfiguration** der Integration und füllen Sie die angeforderten Felder aus. Jedes Feld wird direkt auf dem Bildschirm erklärt. Speichern Sie: Die Integration verbindet sich und zeigt ihren Status an.
+Öffnen Sie den Tab **Konfiguration** und geben Sie **E-Mail** und **Passwort** Ihres Vistapool-App-Kontos ein. Optional stellen Sie den pH-Bereich (Minimum und Maximum, für den Szenen-Auslöser) und das Aktualisierungsintervall ein (mindestens 60 s, standardmäßig 300 s). Speichern: Die Integration meldet sich an und zeigt ihren Status. Ein falsches Passwort wird dort gemeldet.
 
 ## Verwendung
 
-Die von der Integration gefundenen Geräte erscheinen in Gladys. Sie können sie zu Ihren Dashboards hinzufügen und in Ihren Szenen verwenden.
+Öffnen Sie **Erkennung**: Jeder Pool des Kontos wird aufgelistet. Jeder Pool ist ein Gerät mit: Wassertemperatur, pH und Redox (wenn die Steuerung das Modul hat), Filtration, Relais 1 bis 4 und Elektrolyse-Boost (Schalter, falls vorhanden). Die Werte werden im gewählten Intervall aus der Cloud gelesen; ein Schalter wirkt über die Cloud auf die Steuerung.
+
+## Szenen und Dashboards
+
+**Auslöser** _pH außerhalb des Bereichs_: wird ausgelöst, wenn der pH eines Pools unter das Minimum oder über das Maximum geht (einmal pro Überschreitung). Variablen: `ph`, `direction` (low/high).
+
+**Aktionen**: _Filtration schalten_ (ein/aus) und _Pool aktualisieren_ (Ausgaben: Temperatur, pH, Redox).
+
+**Widget** _Poolstatus_: Temperatur, pH und Redox live und eine Taste zum Umschalten der Filtration.
 
 ## Hilfe
 
-Eine Frage oder ein Problem? Fragen Sie im [Forum der Gladys-Community](https://community.gladysassistant.com) oder eröffnen Sie ein Issue im [GitHub-Repository](https://github.com/gboulvin/gladys-vistapool/issues).
+Fragen oder Probleme? Fragen Sie im [Gladys-Community-Forum](https://community.gladysassistant.com) oder eröffnen Sie ein Issue im [GitHub-Repository](https://github.com/gboulvin/gladys-vistapool/issues). Diese Integration ist nicht mit Vistapool, Sugar Valley oder Hayward verbunden.

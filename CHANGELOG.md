@@ -12,6 +12,16 @@ the notes of the version's GitHub Release.
 
 ### Added
 
-- First version of the Vistapool integration, created from the Gladys JavaScript template.
+- Vistapool cloud integration: one device per pool (water temperature, pH, ORP, filtration, relays 1-4, electrolysis boost), polled at a configurable interval, switches controlled through the cloud.
+- Scene trigger `ph_out_of_range`, scene actions `set_filtration` and `refresh_pool`, dashboard widget `pool_status`.
+- Documentation in English, French, German and Spanish, and a cover image.
+
+### Changed
+
+- Checked the SDK: `@gladysassistant/integration-sdk` 0.16.1 is already the latest version.
+
+### Removed
+
+- The template's demo devices, weather driver, scene trigger, action and widget.
 
 [Unreleased]: https://github.com/gboulvin/gladys-vistapool/commits/main
