@@ -9,6 +9,7 @@ import { buildDiscoveredDevices, createPoller, setDeviceValue } from './src/devi
 import { hasCredentials } from './src/devices/pool.js';
 import { SCENE_ACTIONS } from './src/scenes.js';
 import { WIDGETS, refreshWidgets } from './src/widgets.js';
+import { createConnectedListener } from './src/lifecycle.js';
 
 const gladys = new GladysIntegration();
 let config = normalizeConfig();
@@ -76,10 +77,15 @@ gladys.onConfigUpdated(async (newConfig) => {
   await publishPools();
 });
 
-gladys.on('connected', async () => {
-  config = normalizeConfig(await gladys.getConfig());
-  await publishPools();
-});
+gladys.on(
+  'connected',
+  createConnectedListener(gladys, {
+    configure: (newConfig) => {
+      config = normalizeConfig(newConfig);
+    },
+    start: publishPools,
+  }),
+);
 
 gladys.handleShutdown((signal) => {
   logger.info(`Received ${signal} -> graceful shutdown`);
